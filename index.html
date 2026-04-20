@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FutureCoders Academy</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+
+<style>
+body{font-family:Poppins;margin:0;background:#eef2f7}
+header{background:#0b1c2c;color:#fff;text-align:center;padding:25px}
+nav{background:#111;text-align:center;padding:10px}
+nav a{color:#fff;margin:10px;text-decoration:none}
+
+.container{max-width:1100px;margin:auto;padding:20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:20px}
+
+.card{background:#fff;padding:20px;border-radius:10px;box-shadow:0 5px 15px rgba(0,0,0,0.1)}
+input{width:100%;padding:10px;margin:10px 0;border-radius:6px;border:1px solid #ccc}
+button{padding:10px;background:#0072ff;color:#fff;border:none;border-radius:6px;cursor:pointer;width:100%}
+
+/* CERTIFICATE */
+.preview{
+background:linear-gradient(135deg,#fdf0c0,#e5b95c);
+padding:40px;border:8px double #c9a646;
+text-align:center;border-radius:12px;position:relative
+}
+
+.logo{
+position:absolute;top:20px;left:50%;transform:translateX(-50%);
+font-weight:bold
+}
+
+.badge{
+position:absolute;top:20px;left:20px;
+background:#d4af37;color:#fff;border-radius:50%;
+width:60px;height:60px;display:flex;align-items:center;justify-content:center
+}
+
+.qr{position:absolute;bottom:20px;left:20px}
+.signature{position:absolute;bottom:20px;right:20px;text-align:center}
+.signature img{width:100px}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>FutureCoders Academy</h1>
+<p>Coding | AI | Robotics | Website Design</p>
+</header>
+
+<nav>
+<a href="#courses">Courses</a>
+<a href="#projects">Projects</a>
+<a href="#certificate">Certificate</a>
+</nav>
+
+<div class="container">
+
+<h2 id="courses">Courses</h2>
+<div class="grid">
+<div class="card"><h3>Class 1–5</h3><p>Scratch & Logic</p></div>
+<div class="card"><h3>Class 6–8</h3><p>Python + AI</p></div>
+<div class="card"><h3>Class 9–12</h3><p>AI + Robotics</p></div>
+<div class="card"><h3>Website Design</h3><p>HTML CSS JS</p></div>
+</div>
+
+<h2 id="projects">Projects</h2>
+<div class="grid">
+<div class="card">AI Chatbot</div>
+<div class="card">Smart Dustbin</div>
+<div class="card">Face Detection</div>
+<div class="card">Weather App</div>
+</div>
+
+<h2 id="certificate">Generate Certificate</h2>
+<div class="grid">
+
+<div class="card">
+<input id="name" placeholder="Student Name">
+<input id="course" placeholder="Course Name">
+<input id="signatureText" placeholder="Instructor Name">
+<input id="date" type="date">
+<button onclick="generatePDF()">Download PDF</button>
+</div>
+
+<div class="preview">
+<div class="logo">FutureCoders</div>
+<div class="badge">✔</div>
+
+<h1>CERTIFICATE OF COMPLETION</h1>
+<p>This is to certify that</p>
+<h2 id="pname">Student Name</h2>
+<p>has successfully completed</p>
+<h3 id="pcourse">Course Name</h3>
+<p id="pdate">Date</p>
+
+<div class="qr"><img id="qrPreview" width="80"></div>
+
+<div class="signature">
+<img src="https://i.ibb.co/4pDNDk1/signature.png">
+<p id="psign">Instructor</p>
+</div>
+
+</div>
+
+</div>
+</div>
+
+<!-- WhatsApp Button -->
+<a href="https://wa.me/91XXXXXXXXXX?text=I%20want%20to%20join%20course"
+style="position:fixed;bottom:20px;right:20px;background:#25D366;color:white;padding:12px 16px;border-radius:50px;text-decoration:none;font-weight:bold">
+💬 Chat
+</a>
+
+<script>
+
+// Live Preview
+['name','course','date','signatureText'].forEach(id=>{
+document.getElementById(id).addEventListener('input',()=>{
+document.getElementById('pname').innerText=name.value||'Student Name';
+document.getElementById('pcourse').innerText=course.value||'Course Name';
+document.getElementById('pdate').innerText=date.value||'Date';
+document.getElementById('psign').innerText=signatureText.value||'Instructor';
+});
+});
+
+// PDF Generate
+async function generatePDF(){
+
+let name=document.getElementById('name').value;
+let course=document.getElementById('course').value;
+let sign=document.getElementById('signatureText').value;
+let date=document.getElementById('date').value;
+
+if(!name||!course||!sign||!date){alert("Fill all fields");return;}
+
+let id="FC-"+Math.floor(Math.random()*1000000);
+
+const { jsPDF } = window.jspdf;
+let pdf=new jsPDF("landscape");
+
+// Background
+pdf.setFillColor(253,240,192);
+pdf.rect(0,0,297,210,'F');
+
+// Border
+pdf.setDrawColor(201,166,70);
+pdf.setLineWidth(3);
+pdf.rect(10,10,277,190);
+
+// Text
+pdf.setFont("helvetica","bold");
+pdf.setFontSize(28);
+pdf.text("CERTIFICATE OF COMPLETION",148,40,null,null,"center");
+
+pdf.setFontSize(22);
+pdf.text(name,148,80,null,null,"center");
+
+pdf.setFontSize(16);
+pdf.text("has successfully completed",148,100,null,null,"center");
+pdf.text(course,148,115,null,null,"center");
+
+pdf.text("Date: "+date,148,140,null,null,"center");
+
+pdf.text("Instructor: "+sign,200,180);
+pdf.text("ID: "+id,20,180);
+
+// QR
+let img=new Image();
+img.crossOrigin="anonymous";
+img.src="https://api.qrserver.com/v1/create-qr-code/?size=100x100&data="+id;
+
+img.onload=function(){
+pdf.addImage(img,'PNG',20,130,30,30);
+pdf.save("certificate.pdf");
+}
+
+// Preview QR
+document.getElementById('qrPreview').src=img.src;
+
+alert("Certificate ID: "+id);
+}
+</script>
+
+</body>
+</html>
